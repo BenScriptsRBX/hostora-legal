@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy · Hostora</title>
+<meta name="description" content="Hostora Privacy Policy">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="brand" href="index.html">Hostora</a><nav><a href="privacy.html" aria-current=page>Privacy Policy</a><a href="relay-terms.html">Shared Relay Terms</a></nav></header>
+<main>
+<h1>Hostora Privacy Policy</h1>
+<p>Effective: December 10, 2026</p>
+<p>Hostora is an Android app that runs servers, bots, websites and livestreams on your phone. This policy explains what information Hostora handles, where it goes and why. It covers the Hostora app and the Hostora shared relay (the service that gives phone-hosted game servers a public address).</p>
+<p>Hostora is made and run by an independent developer. Questions, requests and complaints: <strong><a href="mailto:benscripts277@proton.me">benscripts277@proton.me</a></strong>.</p>
+<h2>The short version</h2>
+<ul><li>Hostora has <strong>no accounts, no ads, no analytics and no tracking</strong>. We don't sell or rent information to anyone.</li><li>What you make in Hostora (projects, files, settings, tokens, logs) <strong>stays on your phone</strong>. Tokens, keys and passwords are encrypted with Android Keystore.</li><li>If you host a game server through the <strong>shared relay</strong>, the relay handles IP addresses (yours and your players') to connect players to your phone and to prevent abuse. It keeps as little as it can, for a limited time (details below).</li><li>Some features contact other services directly (for example Mojang to download the Minecraft server, or Discord for a Discord bot). Those services have their own privacy policies.</li></ul>
+<h2>1. Information that stays on your phone</h2>
+<p>Your projects, uploaded files, server worlds, settings, service logs and the tokens or passwords you enter (for example a Discord bot token or a stream key) are stored only on your device. Secrets are encrypted with Android Keystore and hidden from logs. Uninstalling Hostora or clearing its data deletes them. Hostora's developer never receives them.</p>
+<p>Backups you create inside Hostora are saved where you choose (on the phone or a folder you pick).</p>
+<h2>2. The Hostora shared relay</h2>
+<p>The shared relay is an internet server run by Hostora's developer. When you host a Minecraft server, your phone keeps a connection open to the relay, and players connect to the relay's address; the relay passes their traffic to your phone. If you use your own relay instead (a relay link you saved in Settings), this section doesn't apply: that relay is run by whoever runs it.</p>
+<p><strong>What the relay stores about your phone</strong></p>
+<div class="table"><table><thead><tr><th>Information</th><th>Why</th><th>How long</th></tr></thead><tbody><tr><td>A random phone name (like <code>p-1a2b3c</code>) and a fingerprint (SHA-256 hash) of your phone's random relay key. The key itself is never stored on the relay.</td><td>To recognize your phone and keep its public addresses</td><td>Until the phone hasn't connected for 90 days</td></tr><tr><td>The IP address your phone signed up from, and the sign-up date</td><td>Abuse prevention (sign-up limits per network, banning abusers)</td><td>Same as above</td></tr><tr><td>Your servers' public ports, keyed by a random server ID created by the app</td><td>So each server keeps the same address</td><td>Released after 30 days unused</td></tr><tr><td>Data used this month and last-seen time</td><td>Fair-use limits</td><td>Same as the phone record</td></tr></tbody></table></div>
+<p><strong>What passes through the relay</strong></p>
+<ul><li><strong>IP addresses and ports</strong> of your phone and of players who connect to your server. The relay needs them to forward traffic. For Bedrock servers it also passes the player's address to your server software, so the server can show and ban player addresses like any server would.</li><li><strong>Game traffic</strong> is forwarded as it is and <strong>not stored</strong>. Before waking your phone, the relay checks that a new connection starts like Minecraft traffic (a Minecraft handshake, a Bedrock HTTP request line or connection check), so scanners and junk don't reach your phone. Minecraft Java (in online mode) and Bedrock encrypt gameplay themselves.</li></ul>
+<p><strong>Relay logs.</strong> The relay writes an operations log (for example "phone p-1a2b3c online from &lt;IP&gt;", "Bedrock session from &lt;IP&gt;") that includes IP addresses and times. It's used to keep the service running, debug problems and handle abuse. Logs are deleted after <strong>14 days</strong>.</p>
+<p><strong>Where.</strong> The relay runs on a server rented from OVHcloud in the United States (Oregon). OVHcloud provides the machine and network; it doesn't use the data for its own purposes. If you're outside the United States, your information is transferred there to provide the service.</p>
+<p><strong>Sharing.</strong> We don't share relay information with anyone, except when required by law or needed to deal with serious abuse (for example evidence of an attack sent to the affected network's abuse contact).</p>
+<h2>3. Services Hostora contacts for you</h2>
+<p>These are contacted directly from your phone, only when you use the feature. They receive your phone's IP address and the request itself, and their own privacy policies apply.</p>
+<div class="table"><table><thead><tr><th>Feature</th><th>Service contacted</th></tr></thead><tbody><tr><td>Minecraft Java server (Vanilla)</td><td>Mojang (piston-meta.mojang.com, piston-data.mojang.com) to download the server</td></tr><tr><td>Minecraft Java server (Paper)</td><td>PaperMC (fill.papermc.io) to download Paper; Paper then downloads the Minecraft files from Mojang</td></tr><tr><td>Minecraft Bedrock server</td><td>GitHub (github.com) to download PowerNukkitX</td></tr><tr><td>Minecraft player sign-in checks</td><td>Your server software checks players with Mojang (Java, online mode) or Microsoft/Xbox (Bedrock, Xbox sign-in)</td></tr><tr><td>Discord bots</td><td>Discord, with the bot token you provide</td></tr><tr><td>Telegram bots</td><td>Telegram (api.telegram.org), with the bot token you provide</td></tr><tr><td>Livestreams</td><td>The streaming service you set up (for example YouTube or Twitch), with your stream key</td></tr><tr><td>Importing projects from GitHub</td><td>GitHub (api.github.com)</td></tr><tr><td>Installing Python packages</td><td>PyPI (pypi.org and its file servers)</td></tr><tr><td>"Check public access" in Settings</td><td>api.ipify.org, to learn your public IP address; your router, over your local network (UPnP)</td></tr><tr><td>Stress test</td><td>speed.cloudflare.com, to measure upload speed (8 MB of random data)</td></tr><tr><td>Webhooks and automations you create</td><td>The addresses you enter</td></tr></tbody></table></div>
+<p>Minecraft server software that Hostora installs (Paper and PowerNukkitX) can send anonymous usage statistics to bStats and download extra plugins. <strong>Hostora turns both off</strong> in the configuration it writes.</p>
+<h2>4. Your servers and your players</h2>
+<p>When you run a server, you are its operator. The people who join it (your players) share their game account name, IP address and in-game activity with your server, and your server keeps logs and world data on your phone, as with any game server. You're responsible for how you use that information. Hostora's developer doesn't receive it, apart from the relay information described in section 2.</p>
+<h2>5. Permissions Hostora asks for</h2>
+<ul><li><strong>Internet and network state</strong>: to run servers and connect to the relay and the services above.</li><li><strong>Notifications</strong>: status of your services, alerts when something stops.</li><li><strong>Foreground service and wake lock</strong>: to keep your services running with the screen off.</li><li><strong>Ignore battery optimizations</strong> (you choose): so Android doesn't pause your servers.</li><li><strong>Start at boot</strong>: to restart services you left running, if you turned that on.</li></ul>
+<p>Hostora doesn't ask for your contacts, location, camera, microphone or phone number.</p>
+<h2>6. Children</h2>
+<p>Hostora isn't directed to children under 13, and we don't knowingly collect personal information from children. Young people may play on servers hosted with Hostora; the relay only handles their IP addresses as described above. If you believe a child's information should be removed, contact us.</p>
+<h2>7. Your choices and rights</h2>
+<ul><li>You can use Hostora without the shared relay (your own relay, or local network only).</li><li>You can ask what the relay holds about your phone, or ask us to delete it: email us with your phone name from Settings → Network &amp; public access. Deleting it releases your public addresses.</li><li>Depending on where you live (for example the EU, UK or California), you may have rights to access, correct, delete or object to the processing of your information, and to complain to a data protection authority. We'll answer requests within 30 days.</li><li>Legal bases (EU/UK): running the relay is necessary to provide the service you asked for; logging and abuse prevention are in our legitimate interest in keeping it safe and available.</li></ul>
+<h2>8. Security</h2>
+<p>The app talks to the relay over TLS with a pinned certificate, so it can't be redirected to an impostor. Each phone's relay key is random and stored only on the phone (the relay keeps a hash). Game traffic uses single-use connection IDs. Your local secrets are encrypted with Android Keystore. No system is perfectly secure, but we work to keep this one tight.</p>
+<h2>9. Changes</h2>
+<p>If this policy changes, we'll update the date above and the copy in the app. Significant changes will be pointed out in the app or release notes.</p>
+<h2>10. Contact</h2>
+<p><a href="mailto:benscripts277@proton.me">benscripts277@proton.me</a></p>
+</main>
+<footer>Contact: <a href="mailto:benscripts277@proton.me">benscripts277@proton.me</a><br>
+NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</footer>
+</body>
+</html>
